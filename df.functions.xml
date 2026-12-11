@@ -50,6 +50,11 @@
     <global-object name='unitst_set_automatic_professions'>
         <stl-function/> <!-- void(df::unitst*) -->
     </global-object>
+
+    <global-object name='unit_personality_text' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It composes view_sheets.personality_raw_str for the sub-tab view_sheets.personality_active_tab, as the sheet does when a sub-tab is chosen; it also empties personality_box and sets personality_width to 0. Call it through a cast to the signature below.'>
+        <!-- void(df::view_sheets_interfacest*, df::unitst*) -->
+    </global-object>
 </data-definition>
 
 <!--
