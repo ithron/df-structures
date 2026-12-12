@@ -60,6 +60,11 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It appends the lines of the Health sub-tab view_sheets.unit_health_active_tab (Status, Wounds, Treatment, History or Description) to view_sheets.unit_health_raw_str and empty boxes to unit_health_box; the sheet empties both and sets unit_health_width to 0 before it calls it. Call it through a cast to the signature below.'>
         <!-- void(df::view_sheets_interfacest*, df::unitst*) -->
     </global-object>
+
+    <global-object name='unit_kills_text' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. For the Military sub-tab view_sheets.unit_military_active_tab 2 (Kills) it frees and empties kill_description_raw_str and kill_description_box, sets kill_description_width and the Kills scroll position to 0, and adds the unit&apos;s kill list as one string with one box when its historical figure has any. For sub-tab 1 it only resets the Uniform scroll position; for the others it does nothing. Call it through a cast to the signature below.'>
+        <!-- void(df::view_sheets_interfacest*, df::unitst*) -->
+    </global-object>
 </data-definition>
 
 <!--
