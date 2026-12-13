@@ -70,6 +70,16 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It fills the lists of the unit sheet&apos;s Overview: last_tick_update, the room demands, the labor, combat and other skill lists, ent_vect, ep_vect and ep_vect_spouse, the unmet needs, the thoughts (raw_thought_str, thought_box, thought_box_width), guest_text and the current thought (raw_current_thought, current_thought, current_thought_width). When view_sheets.active_sub_tab is 9 (Thoughts) it then calls the routine of the Memories, which for thoughts_active_tab 1 rewrites thoughts_raw_memory_str, thoughts_memory_box and thoughts_memory_box_width. Call it through a cast to the signature below.'>
         <!-- void(df::view_sheets_interfacest*, df::unitst*) -->
     </global-object>
+
+    <global-object name='job_details_open' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It opens the Details page of a job: it sets open, context, jb and wq of the page it is given, empties option and option_index, resets current_option, the scroll and bld, and asks the graphics for a full redraw. It leaves the page closed for a job whose completion_timer is above 0, one with items attached or one without a building; otherwise it sets bld and search from the job&apos;s building, adds one MATERIAL option for each job item that takes a material and the options the job type gives, and with exactly one option makes it current and calls the routine job_details_fill. The page need not be the game&apos;s: a page of the caller&apos;s own works, and the MATERIAL path reads only world and plotinfo. Call it through a cast to the signature below; the third argument is the work order (none for a workshop task) and the fourth the context.'>
+        <!-- void(df::job_details_interfacest*, df::job*, df::manager_order*, int32_t) -->
+    </global-object>
+
+    <global-object name='job_details_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It fills the list of the page&apos;s current option. For MATERIAL it reads jb (or wq), current_option_index, bld and search, tests the materials of the world against the job item&apos;s filter, and writes material, matgloss and material_count and their three master vectors in the order of the page, with the scroll and material_filter cleared. Call it through a cast to the signature below, with the fields it reads written first.'>
+        <!-- void(df::job_details_interfacest*) -->
+    </global-object>
 </data-definition>
 
 <!--

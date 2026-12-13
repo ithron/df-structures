@@ -3679,6 +3679,8 @@
         <global-address name='unit_health_text' value='0x1737100'/>
         <global-address name='unit_kills_text' value='0x1732f40'/>
         <global-address name='unit_thoughts_text' value='0x13addd0'/>
+        <global-address name='job_details_open' value='0x1548770'/>
+        <global-address name='job_details_fill' value='0x15414c0'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>
