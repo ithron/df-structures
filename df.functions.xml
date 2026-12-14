@@ -80,6 +80,15 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It fills the list of the page&apos;s current option. For MATERIAL it reads jb (or wq), current_option_index, bld and search, tests the materials of the world against the job item&apos;s filter, and writes material, matgloss and material_count and their three master vectors in the order of the page, with the scroll and material_filter cleared. Call it through a cast to the signature below, with the fields it reads written first.'>
         <!-- void(df::job_details_interfacest*) -->
     </global-object>
+    <global-object name='plant_grows_on_tile' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It says whether a plant grows on one tile, as the farm plot&apos;s crop list asks. It reads only the world, the tile and the plant raw: no interface state is read or written. It answers false for a plant raw with the flag TREE or GRASS. For a tile that has the designation bit the game asks the subterranean question of, it answers true for a plant with one of BIOME_SUBTERRANEAN_WATER, BIOME_SUBTERRANEAN_CHASM and BIOME_SUBTERRANEAN_LAVA; for any other tile for a plant with the flag of the biome of the region the tile lies in. Call it through a cast to the signature below; the plant is an index into world.raws.plants.all. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- bool(df::world*, int16_t x, int16_t y, int16_t z, int32_t plant) -->
+    </global-object>
+
+    <global-object name='plant_grows_on_plot' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It says whether a plant grows on at least one tile of a farm plot, as the plot&apos;s crop list asks for each plant that has the flags of its tab: it goes over the plot&apos;s tiles (x1 to x2, y1 to y2 and the room extents of the building, at z), skips a tile the game&apos;s tile-class routine rejects, and answers with plant_grows_on_tile for the first tile left that grows it. It reads only the world, the building and the plant: no interface state is read or written. Call it through a cast to the signature below.'>
+        <!-- bool(df::building*, int32_t plant) -->
+    </global-object>
 </data-definition>
 
 <!--
