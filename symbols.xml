@@ -3683,6 +3683,7 @@
         <global-address name='job_details_fill' value='0x15414c0'/>
         <global-address name='plant_grows_on_tile' value='0x6d5080'/>
         <global-address name='plant_grows_on_plot' value='0x1914c40'/>
+        <global-address name='plant_gatherable' value='0x6f3600'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>

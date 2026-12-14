@@ -89,6 +89,10 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It says whether a plant grows on at least one tile of a farm plot, as the plot&apos;s crop list asks for each plant that has the flags of its tab: it goes over the plot&apos;s tiles (x1 to x2, y1 to y2 and the room extents of the building, at z), skips a tile the game&apos;s tile-class routine rejects, and answers with plant_grows_on_tile for the first tile left that grows it. It reads only the world, the building and the plant: no interface state is read or written. Call it through a cast to the signature below.'>
         <!-- bool(df::building*, int32_t plant) -->
     </global-object>
+    <global-object name='plant_gatherable' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It says whether the shrub on one tile takes a plant gathering designation, as the Gather tool&apos;s box asks for each tile that is not hidden (the caller tests hidden first; this routine does not). It answers false unless the tile type is Shrub and a plant stands there; true when the plant raw&apos;s basic material is EDIBLE_RAW or EDIBLE_COOKED, when the raw has THREAD, MILL or one of the EXTRACT flags, or when the basic material has a reaction product or class; otherwise true only for a growth of the kinds the game stocks whose timing holds the year tick, shifted per tile by the game&apos;s position hash, and that the creation zone has not recorded as picked this year. It reads only the world, the tile, the raws and the year: no interface state is read or written. Call it through a cast to the signature below. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- bool(df::world*, int16_t x, int16_t y, int16_t z) -->
+    </global-object>
 </data-definition>
 
 <!--
