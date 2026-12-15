@@ -105,6 +105,10 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It is the check on an item that the Lever and Pressure plate link mode&apos;s choice of mechanisms makes first: true for an item that is not in a unit&apos;s inventory; for an item that is, it takes the item&apos;s last UNIT_HOLDER reference and answers true only when the unit has none of the flags 0x800480c3a (set in its flags1) and its first virtual method answers 0x20. It reads only the item and its holder: no interface state is read or written. Call it through a cast to the signature below. Read from the program of the pinned build; the test game confirms it.'>
         <!-- bool(df::item*) -->
     </global-object>
+    <global-object name='building_room_value' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It gives the value of a zone as a room for one unit, as the Rooms tab of a dwarf&apos;s sheet fills view_sheets.unit_room_curval for each zone the dwarf owns: it adds up the zone&apos;s tiles and asks every building in the zone&apos;s contained_buildings for its value for the unit by the virtual method at the building&apos;s slot 0x150 (getPersonalValue), and answers at least 1. It reads only the zone, the unit, the map and the furniture: no interface state is read or written. Call it through a cast to the signature below, with the zone&apos;s owner; a null unit was not tried. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- int32_t(df::building_civzonest* zone, df::unit* owner) -->
+    </global-object>
 </data-definition>
 
 <!--
