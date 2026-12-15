@@ -93,6 +93,18 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It says whether the shrub on one tile takes a plant gathering designation, as the Gather tool&apos;s box asks for each tile that is not hidden (the caller tests hidden first; this routine does not). It answers false unless the tile type is Shrub and a plant stands there; true when the plant raw&apos;s basic material is EDIBLE_RAW or EDIBLE_COOKED, when the raw has THREAD, MILL or one of the EXTRACT flags, or when the basic material has a reaction product or class; otherwise true only for a growth of the kinds the game stocks whose timing holds the year tick, shifted per tile by the game&apos;s position hash, and that the creation zone has not recorded as picked this year. It reads only the world, the tile, the raws and the year: no interface state is read or written. Call it through a cast to the signature below. Read from the program of the pinned build; the test game confirms it.'>
         <!-- bool(df::world*, int16_t x, int16_t y, int16_t z) -->
     </global-object>
+    <global-object name='building_linked_to_trigger' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It says whether a building is already linked to a Lever or Pressure plate, as the link mode&apos;s panel asks for the building under the cursor: true when an item the building contains has a BUILDING_TRIGGER reference whose building is the trigger, or when the trigger&apos;s job list holds a LinkBuildingToTrigger job whose BUILDING_TRIGGERTARGET reference is the building. It reads only the two buildings, their items and their jobs: no interface state is read or written. Call it through a cast to the signature below. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- bool(df::building* target, df::building* trigger) -->
+    </global-object>
+    <global-object name='item_hidden_from_player' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It says whether an item is out of the player&apos;s sight, as a building&apos;s isInvisibleToPlayer asks for the building&apos;s first contained item: true when the item is garbage collected; false when it is removed from the world; for an item carried by a unit the game asks one more routine about the holder; otherwise true when the item&apos;s tile on the map has its hidden designation bit set. It reads only the item and the map: no interface state is read or written. Call it through a cast to the signature below. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- bool(df::item*) -->
+    </global-object>
+    <global-object name='item_free_of_inventory' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It is the check on an item that the Lever and Pressure plate link mode&apos;s choice of mechanisms makes first: true for an item that is not in a unit&apos;s inventory; for an item that is, it takes the item&apos;s last UNIT_HOLDER reference and answers true only when the unit has none of the flags 0x800480c3a (set in its flags1) and its first virtual method answers 0x20. It reads only the item and its holder: no interface state is read or written. Call it through a cast to the signature below. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- bool(df::item*) -->
+    </global-object>
 </data-definition>
 
 <!--
