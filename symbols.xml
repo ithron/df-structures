@@ -3689,6 +3689,7 @@
         <global-address name='item_free_of_inventory' value='0xe51950'/>
         <global-address name='building_room_value' value='0x19351f0'/>
         <global-address name='nobles_list_fill' value='0x16c98c0'/>
+        <global-address name='well_status' value='0x191ced0'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>
