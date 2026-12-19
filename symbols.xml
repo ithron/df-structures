@@ -3694,6 +3694,7 @@
         <global-address name='nobles_candidates_fill' value='0x16ca570'/>
         <global-address name='nobles_appoint' value='0x16fa640'/>
         <global-address name='position_relevant_skills' value='0x85d020'/>
+        <global-address name='unit_fortress_member' value='0xb21930'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>

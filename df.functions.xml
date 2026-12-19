@@ -133,6 +133,10 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It appends to the vector the skills relevant to a position, in ascending order of skill number, each once: the skills of each responsibility the position has, and for a position with a squad (squad_size above 0) two more. It reads only the position and writes only the vector: no game, world or interface state is read. Call it through a cast to the signature below. Read from the program of the pinned build; the test game confirms it.'>
         <!-- void(df::entity_position* position, std::vector<int16_t>* skills): df::job_skill numbers -->
     </global-object>
+    <global-object name='unit_fortress_member' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It is the fortress-member test of the units screen: the Residents and Pets lists and the Dead/Missing tab&apos;s filter ask it for a unit. It gives 1 for a tame animal and for a unit whose civilisation is the fortress&apos;s (not -1), unless the unit carries a flag that makes it a guest or an intruder (marauder, merchant, forest, diplomat, active invader, invader origin, underworld, resident, uninvited visitor, visitor, ghostly), and it gives 0 outside fortress mode. It reads the unit&apos;s fields, the game mode and the fortress&apos;s civilisation and writes nothing, not even through the unit. No interface or screen state is read. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- bool(df::unit* unit) -->
+    </global-object>
 </data-definition>
 
 <!--
