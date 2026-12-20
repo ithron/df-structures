@@ -3696,6 +3696,12 @@
         <global-address name='position_relevant_skills' value='0x85d020'/>
         <global-address name='unit_fortress_member' value='0xb21930'/>
         <global-address name='site_current_owner_id' value='0x85ea00'/>
+        <global-address name='item_position' value='0xe4ca60'/>
+        <global-address name='item_holder_kind' value='0xe4ce10'/>
+        <global-address name='item_meltable' value='0xe52c90'/>
+        <global-address name='item_toggle_melt' value='0xea64d0'/>
+        <global-address name='item_toggle_dump' value='0xea6510'/>
+        <global-address name='item_release' value='0xe85810'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>

@@ -141,6 +141,30 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It gives the id of the entity that currently owns a world site, or -1 for none: the entity of the site&apos;s first entity link that has its first flag set, link type 0 and no start hour (-1). The Reclaim list asks it to word an entry (Reclaim without an owner, Unretire with one). It reads only the site&apos;s entity links and writes nothing; no game, world or interface state is read. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
         <!-- int32_t(df::world_site* site) -->
     </global-object>
+    <global-object name='item_position' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It gives the tile an item stands on for the item tool&apos;s box: it writes -30000 as x for an item with the removed flag; for an item that is in an inventory (the in-inventory flag) it follows the item&apos;s general references, an item that contains it (the position of the container, up the chain), a unit that carries it (the unit&apos;s tile), or the specific reference of type 7 (that object&apos;s tile); otherwise it gives the item&apos;s own tile. It reads the item and the objects it points to and writes only the three coordinates handed in. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- void(df::item* item, int16_t* x, int16_t* y, int16_t* z) -->
+    </global-object>
+    <global-object name='item_holder_kind' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It finds what holds an item at the end of its chain of containers, as the item tool&apos;s box asks before it skips an item. The caller passes a 16-byte result whose first four bytes (an int) it has set to -1 and whose other bytes are zero, and init true; the routine writes the kind into the first four bytes (4 an item, the holder is a container; 1 a unit that carries the item or the container it is in; 6 a specific object of type 7) and the holder&apos;s address into the eight bytes at offset 8; it leaves the result as it was for an item that is not in an inventory. It reads the item&apos;s references and writes only the result. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- void(df::item* item, void* result, bool init) -->
+    </global-object>
+    <global-object name='item_meltable' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It is the game&apos;s test whether an item can be designated for melting (the item tool&apos;s Melt and Remove melt ask it, the item sheet&apos;s melt button too): false when the item has any of the flags removed, in building, construction, owned or artifact; false for the item types corpse, corpse piece, remains, fish, raw fish, vermin, pet, food and egg; otherwise true only when the item&apos;s material is an inorganic one with the metal flag. It reads the item and the raws and writes nothing. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- bool(df::item* item) -->
+    </global-object>
+    <global-object name='item_toggle_melt' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It is the game&apos;s toggle of an item&apos;s melting designation: when the item is in the world&apos;s list of items designated for melting (world.items.other ANY_MELT_DESIGNATED) it takes it out, clears the melt flag and removes every standing MeltMetalObject job that holds the item; otherwise it puts the item into that list sorted by id, clears the dump flag and sets the melt flag. It does not test whether the item can be melted; the caller does. It writes the item&apos;s flags, the list and the job list. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- void(df::item* item) -->
+    </global-object>
+    <global-object name='item_toggle_dump' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It is the game&apos;s toggle of an item&apos;s dump designation, as the item tool&apos;s Dump and Remove dump call it: it flips the dump flag, sets the item&apos;s stockpile countdown and delay to 0, and then, when the item counts as dumped (the dump flag, or the standing orders on automatic dumping), cancels the item&apos;s melting (list, flag and standing MeltMetalObject jobs); otherwise it removes every standing DumpItem job that holds the item. It writes the item&apos;s flags and fields, the melting list and the job list. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- void(df::item* item) -->
+    </global-object>
+    <global-object name='item_release' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It takes an item out of what holds it after the item tool&apos;s Forbid has set the forbid flag: the activity events that reference it and every job that holds it (the job keeps standing and loses its reference to the item). The caller passes the reason 3 (forbidden). It writes the jobs and the activity events and the item&apos;s flags. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- void(df::item* item, int8_t reason) -->
+    </global-object>
 </data-definition>
 
 <!--
