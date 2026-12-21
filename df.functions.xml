@@ -173,6 +173,10 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It gives the build_square_type of one tile for the Farm plot, as the placing panel asks for each tile of the box (the panel asks it only for a Farm plot): FINE when the tile may be part of a plot, BLOCKED when the game&apos;s general standing test of the tile fails or the tile is a stair or a ramp, and NEEDS_SOIL_OR_MUD for any other tile that is not a soil or grass floor and has no solid mud spatter on it, and for a tile off the map. It reads only the world and the tile: no interface state is read or written. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
         <!-- int32_t(df::world*, int16_t x, int16_t y, int16_t z) -->
     </global-object>
+    <global-object name='world_tile_walkable' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It is the game&apos;s walk test of one tile, a method of the world that the game calls from about 500 places: it answers whether a unit can stand on the tile as the map holds it, and is false for a tile off the map, for a tile whose building blocks walking (an obstacle, a well, an impassable one), for rock, a wall, a window, a fortification, open space and deep water. It reads only the world: the tile&apos;s type, its building occupancy and its liquid; no interface state is read or written. Call it through a cast to the signature below with both flags 0, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- uint8_t(df::world*, int16_t x, int16_t y, int16_t z, uint8_t flag, uint32_t flags) -->
+    </global-object>
 </data-definition>
 
 <!--
