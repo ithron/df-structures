@@ -165,6 +165,10 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It takes an item out of what holds it after the item tool&apos;s Forbid has set the forbid flag: the activity events that reference it and every job that holds it (the job keeps standing and loses its reference to the item). The caller passes the reason 3 (forbidden). It writes the jobs and the activity events and the item&apos;s flags. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
         <!-- void(df::item* item, int8_t reason) -->
     </global-object>
+    <global-object name='item_picture_key' type-name='uint64_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It gives the 64-bit key of the picture a loose barrel (or large pot) is drawn with, from the item alone: the item of the last contained-item reference decides, by its type, the top and the liquid; the key holds the barrel&apos;s colour plus 1 in bits 16 to 23, the liquid&apos;s colour plus 1 in bits 24 to 31, the top in bits 36 to 39 and the kind in bits 40 to 42. It reads the item, its general references, the one contained item it picks and the world&apos;s raws (materials, plants, descriptor patterns), builds no texture and writes nothing; no graphics or interface state is read. A key of 0 stands for a barrel that holds an item with no picture of its own. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- uint64_t(df::item* item) -->
+    </global-object>
 </data-definition>
 
 <!--
