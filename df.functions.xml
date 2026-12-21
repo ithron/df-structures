@@ -169,6 +169,10 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It gives the 64-bit key of the picture a loose barrel (or large pot) is drawn with, from the item alone: the item of the last contained-item reference decides, by its type, the top and the liquid; the key holds the barrel&apos;s colour plus 1 in bits 16 to 23, the liquid&apos;s colour plus 1 in bits 24 to 31, the top in bits 36 to 39 and the kind in bits 40 to 42. It reads the item, its general references, the one contained item it picks and the world&apos;s raws (materials, plants, descriptor patterns), builds no texture and writes nothing; no graphics or interface state is read. A key of 0 stands for a barrel that holds an item with no picture of its own. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
         <!-- uint64_t(df::item* item) -->
     </global-object>
+    <global-object name='farm_plot_tile_check' type-name='int32_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It gives the build_square_type of one tile for the Farm plot, as the placing panel asks for each tile of the box (the panel asks it only for a Farm plot): FINE when the tile may be part of a plot, BLOCKED when the game&apos;s general standing test of the tile fails or the tile is a stair or a ramp, and NEEDS_SOIL_OR_MUD for any other tile that is not a soil or grass floor and has no solid mud spatter on it, and for a tile off the map. It reads only the world and the tile: no interface state is read or written. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
+        <!-- int32_t(df::world*, int16_t x, int16_t y, int16_t z) -->
+    </global-object>
 </data-definition>
 
 <!--
