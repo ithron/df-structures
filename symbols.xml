@@ -3705,6 +3705,8 @@
         <global-address name='item_picture_key' value='0xe46e50'/>
         <global-address name='farm_plot_tile_check' value='0x6d4de0'/>
         <global-address name='world_tile_walkable' value='0x6d1270'/>
+        <global-address name='building_tile_check' value='0x128b9a0'/>
+        <global-address name='road_tile_check' value='0x6d47e0'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>

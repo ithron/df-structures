@@ -177,6 +177,14 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It is the game&apos;s walk test of one tile, a method of the world that the game calls from about 500 places: it answers whether a unit can stand on the tile as the map holds it, and is false for a tile off the map, for a tile whose building blocks walking (an obstacle, a well, an impassable one), for rock, a wall, a window, a fortification, open space and deep water. It reads only the world: the tile&apos;s type, its building occupancy and its liquid; no interface state is read or written. Call it through a cast to the signature below with both flags 0, on the game thread. Read from the program of the pinned build; the test game confirms it.'>
         <!-- uint8_t(df::world*, int16_t x, int16_t y, int16_t z, uint8_t flag, uint32_t flags) -->
     </global-object>
+    <global-object name='building_tile_check' type-name='int32_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It gives the build_square_type of one tile for a building, as the placing panel asks for each tile of the footprint. Call it with by_building 0 and building_allowed 1: then it reads only the map (the tile&apos;s type, liquid and building occupancy, and the constructions), never buildreq, and writes nothing. test 0 is the test of a building that stands on ground, test 1 the test of one that may stand over open air. The answers are then FINE, BLOCKED, OFF_MAP, WATER, MAGMA and the one of a construction that must be removed. With by_building 1 it also reads the type and subtype in buildreq and adds the rules of that building; near_edge is read only then.'>
+        <!-- int32_t(int16_t x, int16_t y, int16_t z, uint8_t by_building, int32_t test, uint8_t near_edge, uint8_t building_allowed) -->
+    </global-object>
+    <global-object name='road_tile_check' type-name='int32_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It gives the build_square_type of one tile for a road, as the placing panel asks for each tile of the box. With dirt 0 (the Paved road) it reads only the world and the tile and writes nothing: FINE, BLOCKED, or the answer that the tile needs soil, which a boulder gets. With dirt 1 it reads the geology layer under some tiles too, and takes a random number of the game when it finds none, so that call is not free of side effects.'>
+        <!-- int32_t(df::world*, int16_t x, int16_t y, int16_t z, uint8_t dirt) -->
+    </global-object>
 </data-definition>
 
 <!--
