@@ -273,6 +273,26 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It says why a tile cannot be carved down, as the Dig tool tests it for a channel and a down stair: FINE; CLOSE_TO_EDGE for the outermost ring of the map; BUILDING_PRESENT for a visible tile with any building on it, a planned one too; BLOCKED for a visible tile of the wrong type, of a material with the flag UNDIGGABLE or above a wall of one. With hidden_passes a hidden tile off the ring is FINE. It does not ask whether there is a level below. It writes nothing but the random numbers of the game, as dig_tile_check. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
         <!-- int32_t(df::world*, int16_t x, int16_t y, int16_t z, bool hidden_passes) -->
     </global-object>
+    <global-object name='unit_profession_update' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It works out the profession of a unit anew, from its first occupation and then from its skills, and writes it with the flags that have the portrait and the picture made again; a soldier keeps a profession of the military. With the flag no_notify of the unit set it announces nothing. With guilds it also enters and leaves the guilds of the site. The picker of a location and its red cross call it with guilds false and no_notify set for the length of the call. Besides the unit it writes nothing then. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::unit*, bool guilds) -->
+    </global-object>
+    <global-object name='unit_exempt_from_work' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It says whether a unit is exempt from menial work as a noble of the entity: it holds a position with the flag MENIAL_WORK_EXEMPTION, or its spouse one with MENIAL_WORK_EXEMPTION_SPOUSE. It writes only remembered places that are not saved: histfig_vector_idx of the unit, entity_vector_idx and assignment_vector_idx in the position links of its figure and of its spouse, and position_vector_idx of the assignments it visits: a caller that must leave no trace puts these back. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- bool(df::unit*, int32_t entity_id) -->
+    </global-object>
+    <global-object name='location_occupations_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It fills the rows of the details panel of the location in selected_ab, on the structure it is given, which need not be the one of the game: it empties and fills loc_occupation, loc_ent, loc_position and loc_epp. For each occupation of the kind of the location that has no vacant record it makes one, with the next id, and adds it to the location and to the world. For a temple of a religion it remembers the place of a position in position_vector_idx of the assignments of the religion at the site: a caller that must leave no trace puts these back. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::location_details_interfacest*) -->
+    </global-object>
+    <global-object name='name_words_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It empties a table of words and fills it with the words of the list, each with every form that its raws allow for a place in a name, as the screen that names a thing offers them. It writes only the table it is given. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::language_word_table*, std::vector<int32_t>* words) -->
+    </global-object>
+    <global-object name='culture_name_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It makes a random name of the given type from the words of an entity, as Random at the top of the screen that names a thing does. It writes the name and draws from the random numbers of the game. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::historical_entity*, df::language_name*, int16_t language_name_type) -->
+    </global-object>
 </data-definition>
 
 <!--

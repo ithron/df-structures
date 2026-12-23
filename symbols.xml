@@ -3729,6 +3729,11 @@
         <global-address name='site_link_profile' value='0xe2b1f0'/>
         <global-address name='dig_tile_check' value='0x6e1770'/>
         <global-address name='carve_down_tile_check' value='0x6e6ab0'/>
+        <global-address name='unit_profession_update' value='0xb77f80'/>
+        <global-address name='unit_exempt_from_work' value='0xb2adb0'/>
+        <global-address name='location_occupations_fill' value='0xdbf560'/>
+        <global-address name='name_words_fill' value='0x1cf1cb0'/>
+        <global-address name='culture_name_fill' value='0x8afc00'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>
