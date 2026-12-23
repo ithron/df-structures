@@ -3712,6 +3712,7 @@
         <global-address name='stockpile_settings_clear' value='0xe23040'/>
         <global-address name='stockpile_settings_preset' value='0xe22d60'/>
         <global-address name='room_collision_refresh' value='0x12ba430'/>
+        <global-address name='unit_labor_fill' value='0x1732c50'/>
         <global-address name='tavern_create' value='0xe222e0'/>
         <global-address name='temple_create' value='0xe22030'/>
         <global-address name='library_create' value='0x991ae0'/>

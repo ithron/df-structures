@@ -261,6 +261,10 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It gives the record of a building of the site in the ab_profile of an entity&apos;s link to the site. Without such a record it gives null, or with create it adds one without flags, sorted by id. The selector of locations enters a new guildhall at its guild with it and then sets the flags residence and headquarters. It writes only that list. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
         <!-- df::entity_site_ab_profilest*(df::entity_site_link*, int32_t abstract_building_id, bool create) -->
     </global-object>
+    <global-object name='unit_labor_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It fills the lists of the Labor tab of a unit on the sheet it is given, as the game does when a button of the sub-tabs is clicked; that sheet need not be the one of the game. It empties unit_workshop_id, unit_labor_assigned_animal_unid and unit_labor_assignable_animal_unid and then goes by unit_labor_active_tab: 1 (Workshops) lists the buildings in play whose profile permits the unit, by ascending ID; 3 (Work animals) lists the trained war and hunting animals of the fortress, in the order of the active units, those the unit owns in the assigned list and all others in the assignable one, and none for a child, a baby, a unit that is no member of the fortress, a caste that has no such work, or a noble exempt from menial work; the other sub-tabs fill none of them. It reads no other field of the sheet and allocates nothing but the numbers of the lists. Outside the sheet it writes only cached vector indexes, of the figure of the unit and of its positions, which the game checks against the ID before each use. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::view_sheets_interfacest*, df::unit*) -->
+    </global-object>
 </data-definition>
 
 <!--
