@@ -3708,6 +3708,9 @@
         <global-address name='building_tile_check' value='0x128b9a0'/>
         <global-address name='road_tile_check' value='0x6d47e0'/>
         <global-address name='sheet_tab_fill' value='0x13b6850'/>
+        <global-address name='stockpile_tile_check' value='0xd44d10'/>
+        <global-address name='stockpile_settings_clear' value='0xe23040'/>
+        <global-address name='stockpile_settings_preset' value='0xe22d60'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>

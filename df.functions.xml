@@ -189,6 +189,18 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It fills the lists of the tab a sheet shows, as the game does when a tab button is clicked, on the sheet it is given; that sheet need not be the game&apos;s. It switches on active_sheet; for UNIT it finds the unit by active_id, calls unit_thoughts_text on it, and then switches on active_sub_tab: 6 (Relations) empties and fills the eight rel_ lists, 7 (Groups) the seven unit_group_ lists, 5 (Labor) sets unit_labor_active_tab to 0 and fills its lists, 8 (Military) and 10 (Personality) end in unit_kills_text and unit_personality_text. Each entry of rel_name is a new string that the sheet owns; the other rel_ and unit_group_ entries are numbers or point at the records of the game. The Relations list the animals the unit owns too unless context is PREPARE_CAREFULLY. Outside the sheet the UNIT case writes the unit&apos;s cached figure index, and sets bit 0 of main_interface.help.context_flag when the help is open on START_TUTORIAL_SHEETS: a caller with a sheet of its own puts that flag back. The BUILDING case writes plotinfo. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build.'>
         <!-- void(df::view_sheets_interfacest*) -->
     </global-object>
+    <global-object name='stockpile_tile_check' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It says whether a tile of the given tile type can join a stockpile, as the Stockpiles tool asks for each tile that is painted. It compares the number and reads and writes no memory. The tool itself takes the four FrozenFloor types too, which this function refuses. Call it through a cast to the signature below. Read from the program of the pinned build.'>
+        <!-- bool(int16_t tiletype) -->
+    </global-object>
+    <global-object name='stockpile_settings_clear' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It clears the settings of a stockpile, as the type buttons of the sheet of a stockpile do first: every group switch is off and the lists are empty, but for those of Refuse after the first; the single switches and the quality rows of a group stay as they are. It writes only the settings it is given. Call it through a cast to the signature below, on the game thread. Read from the program of the pinned build.'>
+        <!-- void(df::stockpile_settings*) -->
+    </global-object>
+    <global-object name='stockpile_settings_preset' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It switches the groups of a type button of the sheet of a stockpile on with every item of them: 0 Animals, 1 Food, 2 Furniture, 3 Corpses, 4 Refuse, 5 Stone, 7 Ammo, 8 Coins, 9 Bars and Blocks, 10 Gem, 11 Finished Goods, 12 Leather, 13 Cloth, 14 Wood, 15 Weapons, 16 Armor, 17 Sheets, 19 All (every group but corpses and refuse); 6, 18 (None) and any other number change nothing. It reads the raws of the world for the lengths of the lists and writes only the settings it is given. Call it through a cast to the signature below, on the game thread, after stockpile_settings_clear. Read from the program of the pinned build.'>
+        <!-- void(df::stockpile_settings*, int16_t preset) -->
+    </global-object>
 </data-definition>
 
 <!--
