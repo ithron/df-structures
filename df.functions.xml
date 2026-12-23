@@ -201,6 +201,10 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It switches the groups of a type button of the sheet of a stockpile on with every item of them: 0 Animals, 1 Food, 2 Furniture, 3 Corpses, 4 Refuse, 5 Stone, 7 Ammo, 8 Coins, 9 Bars and Blocks, 10 Gem, 11 Finished Goods, 12 Leather, 13 Cloth, 14 Wood, 15 Weapons, 16 Armor, 17 Sheets, 19 All (every group but corpses and refuse); 6, 18 (None) and any other number change nothing. It reads the raws of the world for the lengths of the lists and writes only the settings it is given. Call it through a cast to the signature below, on the game thread, after stockpile_settings_clear. Read from the program of the pinned build.'>
         <!-- void(df::stockpile_settings*, int16_t preset) -->
     </global-object>
+    <global-object name='room_collision_refresh' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It makes the flag room_collision of every zone again, as the Zones tool does after each change it makes to a zone: it clears the flag of all zones, then sets it on two zones that share a tile which passes the walk test of the game and holds no door, when both are one of Bedroom, Dormitory, Dining Hall, Office, Tomb, Meeting Area, Barracks and Dungeon. Besides the flags it writes a scratch number per tile (path_cost of the map blocks) for the tiles of those zones and the centres of the doors, and advances the counter that the fills of the game take their numbers from; when the counter runs out it clears the scratch numbers of the map. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void() -->
+    </global-object>
 </data-definition>
 
 <!--
