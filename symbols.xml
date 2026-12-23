@@ -3712,6 +3712,20 @@
         <global-address name='stockpile_settings_clear' value='0xe23040'/>
         <global-address name='stockpile_settings_preset' value='0xe22d60'/>
         <global-address name='room_collision_refresh' value='0x12ba430'/>
+        <global-address name='tavern_create' value='0xe222e0'/>
+        <global-address name='temple_create' value='0xe22030'/>
+        <global-address name='library_create' value='0x991ae0'/>
+        <global-address name='guildhall_create' value='0xe21af0'/>
+        <global-address name='hospital_create' value='0xe21d90'/>
+        <global-address name='entity_name_fill' value='0x8aff90'/>
+        <global-address name='worship_name_fill' value='0x8b03e0'/>
+        <global-address name='language_name_fill' value='0x128e5f0'/>
+        <global-address name='sphere_symbols' value='0x1502240'/>
+        <global-address name='symbol_words_fill' value='0x1cf4d60'/>
+        <global-address name='location_zones_refresh' value='0xf095e0'/>
+        <global-address name='location_selector_open' value='0xdb1c90'/>
+        <global-address name='guild_of_profession' value='0x162e9c0'/>
+        <global-address name='site_link_profile' value='0xe2b1f0'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>

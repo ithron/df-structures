@@ -205,6 +205,62 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It makes the flag room_collision of every zone again, as the Zones tool does after each change it makes to a zone: it clears the flag of all zones, then sets it on two zones that share a tile which passes the walk test of the game and holds no door, when both are one of Bedroom, Dormitory, Dining Hall, Office, Tomb, Meeting Area, Barracks and Dungeon. Besides the flags it writes a scratch number per tile (path_cost of the map blocks) for the tiles of those zones and the centres of the doors, and advances the counter that the fills of the game take their numbers from; when the counter runs out it clears the scratch numbers of the map. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
         <!-- void() -->
     </global-object>
+    <global-object name='tavern_create' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It allocates an empty tavern record and gives it back, as the selector of locations does for New inn/tavern. The caller fills it, adds it to the buildings of the site and counts next_building_id up. It writes only the new record. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- df::abstract_building_inn_tavernst*() -->
+    </global-object>
+    <global-object name='temple_create' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. As tavern_create, for a temple. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- df::abstract_building_templest*() -->
+    </global-object>
+    <global-object name='library_create' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. As tavern_create, for a library. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- df::abstract_building_libraryst*() -->
+    </global-object>
+    <global-object name='guildhall_create' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. As tavern_create, for a guildhall. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- df::abstract_building_guildhallst*() -->
+    </global-object>
+    <global-object name='hospital_create' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. As tavern_create, for a hospital. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- df::abstract_building_hospitalst*() -->
+    </global-object>
+    <global-object name='entity_name_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It makes a random name of the given type from the words of an entity, as the selector of locations names a tavern (FoodStore), a library and a hospital with the civilization. It writes the name and draws from the random numbers of the game. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::historical_entity*, df::language_name*, int16_t language_name_type) -->
+    </global-object>
+    <global-object name='worship_name_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It makes a random name of the given type from what a god stands for: the historical figure, or with -1 the first deity of the religion; without either it makes the name of entity_name_fill. The selector of locations names a temple with it (Temple). It writes the name and draws from the random numbers of the game. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::historical_entity*, df::language_name*, int16_t language_name_type, df::historical_entity* religion, int32_t histfig_id) -->
+    </global-object>
+    <global-object name='language_name_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It makes a random name of the given type and language from two tables of words, which it only reads. It writes the name and draws from the random numbers of the game. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::language_name*, int32_t language, int16_t language_name_type, df::language_word_table* major, df::language_word_table* minor) -->
+    </global-object>
+    <global-object name='sphere_symbols' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It adds the indices of the language symbols to select for a sphere to the first list and of those to cull to the second. It writes only the two lists it is given. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(int16_t sphere_type, std::vector<int32_t>* select, std::vector<int32_t>* cull) -->
+    </global-object>
+    <global-object name='symbol_words_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It fills two empty tables of words from three lists of indices of language symbols: the symbols to select, to subselect and to cull, as the raws of an entity name them. It writes only the tables it is given. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::language_handlerst*, df::language_word_table* major, df::language_word_table* minor, std::vector<int32_t>* select, std::vector<int32_t>* subselect, std::vector<int32_t>* cull) -->
+    </global-object>
+    <global-object name='location_zones_refresh' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It makes the list of zones (contents.building_ids) of every location of the site of the fortress again from the site_id and location_id of the zones, works out the counts, needs and value of each location, and starts its update timer anew, as the selector of locations does after every change. It writes only the contents of the locations. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::plotinfost*) -->
+    </global-object>
+    <global-object name='location_selector_open' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It opens the selector of locations on the structure it is given, which need not be the one of the game: it empties and fills valid_ab, valid_religious_practice with valid_religious_practice_id, and valid_craft_guild_type, and sets the other fields to their start. Outside the structure it writes only x of recenter_indicator_m of the main interface: a caller with a structure of its own puts that back. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::location_selector_interfacest*, int32_t location_selector_context_type) -->
+    </global-object>
+    <global-object name='guild_of_profession' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It gives the guild of a profession at the site of the fortress: the first entity whose link to that site has the flag capital, that is not dead, is of the type Guild and has the focus PROMOTE_PROFESSION_UNIT of the profession; null without one. The selector of locations asks it for the guild a new guildhall is entered at. It writes only entity_cache_index, the remembered place of the entity, into the links of the site it visits: a caller that must leave no trace puts these back. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- df::historical_entity*(df::plotinfost*, int16_t profession) -->
+    </global-object>
+    <global-object name='site_link_profile' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It gives the record of a building of the site in the ab_profile of an entity&apos;s link to the site. Without such a record it gives null, or with create it adds one without flags, sorted by id. The selector of locations enters a new guildhall at its guild with it and then sets the flags residence and headquarters. It writes only that list. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- df::entity_site_ab_profilest*(df::entity_site_link*, int32_t abstract_building_id, bool create) -->
+    </global-object>
 </data-definition>
 
 <!--
