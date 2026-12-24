@@ -3715,6 +3715,9 @@
         <global-address name='unit_labor_fill' value='0x1732c50'/>
         <global-address name='tile_step_allowed' value='0x1da9370'/>
         <global-address name='block_tile_walkable' value='0x18e7d50'/>
+        <global-address name='unit_figure_link_add' value='0xb412c0'/>
+        <global-address name='unit_figure_link_remove' value='0xb24800'/>
+        <global-address name='entity_creature_name_fill' value='0x8afc00'/>
         <global-address name='tavern_create' value='0xe222e0'/>
         <global-address name='temple_create' value='0xe22030'/>
         <global-address name='library_create' value='0x991ae0'/>
