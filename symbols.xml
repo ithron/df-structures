@@ -3689,6 +3689,8 @@
         <global-address name='item_free_of_inventory' value='0xe51950'/>
         <global-address name='building_room_value' value='0x19351f0'/>
         <global-address name='nobles_list_fill' value='0x16c98c0'/>
+        <global-address name='unit_demand_met' value='0xb14e50'/>
+        <global-address name='item_type_text' value='0x12bedd0'/>
         <global-address name='well_status' value='0x191ced0'/>
         <global-address name='unit_activity_text' value='0xb74d80'/>
         <global-address name='nobles_candidates_fill' value='0x16ca570'/>
