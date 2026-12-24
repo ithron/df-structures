@@ -369,6 +369,26 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. The guild a profession belongs to, as the details panel of a guildhall counts its workers: the general profession of its group (METALSMITH for an ARMORER), or the profession itself when it has none. It is a fixed table of the program and differs from the attribute parent of the enum profession. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
         <!-- int16_t(int16_t profession) -->
     </global-object>
+    <global-object name='item_name_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It empties the string and fills it with the name of an item as the sheets show it: the name of an artifact alone, or the description of the item between its marks, from the outside in: on fire, wear, parentheses for the flag foreign, braces for forbid, the marks of an improvement, of magic and of quality. The two numbers are the ones of getItemDescription and getItemDescriptionPrefix; the sheets give 0 and -1. It writes only the string, and what getItemDescription of the item writes. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::item*, std::string*, int8_t plurality, int32_t count) -->
+    </global-object>
+    <global-object name='unit_inventory_line_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It empties the string and fills it with the line that the sheet of a unit shows below a carried item, by the role of the inventory entry: Hauled, Multigrasp, the part of the body, In, Wrapped around, Stuck in, Sewn into or Strapped to a part, the garment that holds a flask, Nocked. For a weapon that needs two hands it works out the nerves and the usable parts of the unit when the flags calculated_nerves and calculated_bodyparts are clear, and draws from the random numbers of the game when more than one hand is free. For the role Pet it writes hash_rng of game, and never returns for a unit without a head. Otherwise it writes only the string. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::unit*, std::string*, df::unit_inventory_item*) -->
+    </global-object>
+    <global-object name='unit_part_name_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It fills the string with the name of a part of the body of a unit; body part when there is no such part. Name is the place in name_singular, 0 for the first; number is 1 for the singular, 0 for the plural and 2 for the plural of a part that stands for several, as the sheets ask. It writes only the string. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::unit*, std::string*, int16_t body_part_id, int16_t name, int16_t number) -->
+    </global-object>
+    <global-object name='unit_spatter_name_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It empties the string and fills it with the name of a contaminant on a unit with its amount, such as a smear or a coating. It writes only the string. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::unit_spatter*, std::string*) -->
+    </global-object>
+    <global-object name='unit_squad_order' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It gives the order that a unit follows as a soldier: the first order of its own place in the squad, else the first of the squad, else the order of the schedule for this month that its place is assigned to; none without a squad or an order. It writes nothing. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- df::squad_order*(df::unit*) -->
+    </global-object>
 </data-definition>
 
 <!--

@@ -3753,6 +3753,11 @@
         <global-address name='location_occupations_fill' value='0xdbf560'/>
         <global-address name='name_words_fill' value='0x1cf1cb0'/>
         <global-address name='culture_name_fill' value='0x8afc00'/>
+        <global-address name='item_name_fill' value='0xe70480'/>
+        <global-address name='unit_inventory_line_fill' value='0xb8acb0'/>
+        <global-address name='unit_part_name_fill' value='0xb64930'/>
+        <global-address name='unit_spatter_name_fill' value='0x19cb800'/>
+        <global-address name='unit_squad_order' value='0xb2e1c0'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>
