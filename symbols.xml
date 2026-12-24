@@ -3711,6 +3711,10 @@
         <global-address name='stockpile_tile_check' value='0xd44d10'/>
         <global-address name='stockpile_settings_clear' value='0xe23040'/>
         <global-address name='stockpile_settings_preset' value='0xe22d60'/>
+        <global-address name='stockpile_give_to_pile' value='0x196c0e0'/>
+        <global-address name='stockpile_take_from_pile' value='0x196c160'/>
+        <global-address name='stockpile_give_to_workshop' value='0x196c1e0'/>
+        <global-address name='stockpile_take_from_workshop' value='0x196c250'/>
         <global-address name='room_collision_refresh' value='0x12ba430'/>
         <global-address name='unit_labor_fill' value='0x1732c50'/>
         <global-address name='tile_step_allowed' value='0x1da9370'/>
