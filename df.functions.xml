@@ -313,6 +313,10 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It is the same entry as culture_name_fill. It makes a random name of the given type for a member or an animal of an entity, in the language of the entity and from its words, as a work animal without a name gets one (type Figure) when a unit of the entity takes it. An entity whose creature speaks an utterance gives a name in that instead. It writes the name, has_name included, and draws from the random numbers of the game. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
         <!-- void(df::historical_entity*, df::language_name*, int16_t language_name_type) -->
     </global-object>
+    <global-object name='zone_owner_set' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It gives a zone (Bedroom, Dining Hall, Office, Tomb or Meeting Hall; any other building is left as it is) to a unit, or leaves it free when the unit is null, as the owner list of the zone does. The former owner no longer lists the zone, nor does his spouse; the new owner and his spouse list it; for a Tomb the spouses are left out. A unit that gets a Tomb loses every other Tomb it owns, and a Tomb gets no_pets and no_citizens both when it gets an owner and when it loses him. The two flags add a trait to the new owner and a thought to the former one; the owner list gives false for both. It writes only the owner and the settings of the zones and the owned_buildings of the units, with both flags false. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::building*, df::unit*, bool new_owner_trait, bool former_owner_thought) -->
+    </global-object>
 </data-definition>
 
 <!--
