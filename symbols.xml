@@ -3724,6 +3724,7 @@
         <global-address name='unit_figure_link_add' value='0xb412c0'/>
         <global-address name='unit_figure_link_remove' value='0xb24800'/>
         <global-address name='entity_creature_name_fill' value='0x8afc00'/>
+        <global-address name='unit_name_fill' value='0xba9a50'/>
         <global-address name='walk_groups_refresh' value='0x1f48de0'/>
         <global-address name='zone_owner_set' value='0x1938f60'/>
         <global-address name='tavern_create' value='0xe222e0'/>
