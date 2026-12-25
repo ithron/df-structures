@@ -3713,6 +3713,8 @@
         <global-address name='stockpile_tile_check' value='0xd44d10'/>
         <global-address name='stockpile_settings_clear' value='0xe23040'/>
         <global-address name='stockpile_settings_preset' value='0xe22d60'/>
+        <global-address name='stockpile_custom_select' value='0xdb2e20'/>
+        <global-address name='stockpile_list_share' value='0x1916d90'/>
         <global-address name='stockpile_give_to_pile' value='0x196c0e0'/>
         <global-address name='stockpile_take_from_pile' value='0x196c160'/>
         <global-address name='stockpile_give_to_workshop' value='0x196c1e0'/>
