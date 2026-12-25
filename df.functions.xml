@@ -333,6 +333,10 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It gives a zone (Bedroom, Dining Hall, Office, Tomb or Meeting Hall; any other building is left as it is) to a unit, or leaves it free when the unit is null, as the owner list of the zone does. The former owner no longer lists the zone, nor does his spouse; the new owner and his spouse list it; for a Tomb the spouses are left out. A unit that gets a Tomb loses every other Tomb it owns, and a Tomb gets no_pets and no_citizens both when it gets an owner and when it loses him. The two flags add a trait to the new owner and a thought to the former one; the owner list gives false for both. It writes only the owner and the settings of the zones and the owned_buildings of the units, with both flags false. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
         <!-- void(df::building*, df::unit*, bool new_owner_trait, bool former_owner_thought) -->
     </global-object>
+    <global-object name='walk_groups_refresh' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It makes the walk groups of the map again (walkable of every map block, the groups numbered from 1, 0 for a tile that nobody can stand on) from the tiles and the buildings as they are now, and clears reindex_pathfinding. It does not ask whether they are stale: the game tests reindex_pathfinding before nearly every read of a group and calls it only when that is set. Besides it writes path_cost of every tile that can be stood on, next_levelmap, the general scratch list of the fills, sets pathstart back to 1 and sets pathclear, so that the next path search clears path_cost first. It uses tile_step_allowed and block_tile_walkable. It reads and writes no interface state and draws no random number. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::world*) -->
+    </global-object>
 </data-definition>
 
 <!--
