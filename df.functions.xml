@@ -349,6 +349,26 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. It makes the walk groups of the map again (walkable of every map block, the groups numbered from 1, 0 for a tile that nobody can stand on) from the tiles and the buildings as they are now, and clears reindex_pathfinding. It does not ask whether they are stale: the game tests reindex_pathfinding before nearly every read of a group and calls it only when that is set. Besides it writes path_cost of every tile that can be stood on, next_levelmap, the general scratch list of the fills, sets pathstart back to 1 and sets pathclear, so that the next path search clears path_cost first. It uses tile_step_allowed and block_tile_walkable. It reads and writes no interface state and draws no random number. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
         <!-- void(df::world*) -->
     </global-object>
+    <global-object name='worshippers_count' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. How many of the fortress worship a deity or belong to a religion, as the details panel of a temple counts them: the active units that unit_fortress_member takes, without those that are inactive, whose historical figure has a link to the deity (WORSHIP_HFID, a DEITY link) or a MEMBER link to the entity (RELIGION_ENID) of a strength above 0. Any other kind gives 0. It writes only histfig_vector_idx of the units it visits, a hint that the game checks against the ID before each use: a caller that must leave no trace puts these back. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- int32_t(df::world*, int32_t religious_practice_type, int32_t id) -->
+    </global-object>
+    <global-object name='location_open_area' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. The size of the dance floor of a location, as its details panel shows it: over the zones in building_ids, without bedrooms, a rectangle of member tiles without a building that the walk test (world_tile_walkable, both flags 0) lets a unit stand on. A rectangle with a short side of up to 4 loses to one with 5, 6, 7 and then 8 and more, and among equals the larger area wins; the search leaves out some start tiles, so a larger rectangle may be missed. It writes the width and the height, 0 without one, reads the map and the zones and writes nothing else. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(df::abstract_building_contents*, int32_t* width, int32_t* height) -->
+    </global-object>
+    <global-object name='fortress_appraisal_level' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. How well the fortress can tell a value: the effective skill APPRAISAL plus 1 of the unit that holds a position with the responsibility TRADE, or 0 when no holder is in the world. It does not use its argument. It reads the positions, the figures and the units; for a holder whose flags calculated_nerves and calculated_bodyparts are not both set, the game first works out what his body can do and sets them. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- int32_t(void*) -->
+    </global-object>
+    <global-object name='appraised_value_text' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. Writes a value as somebody of a skill in appraising knows it, with the currency sign (the character 15) behind it: with precision -1 a question mark; from 0 to 14 the number itself up to a limit that grows with the precision, and above it a rounded one with a tilde before it, or for a large one with a question mark behind it; from 15 on the number itself. Panels give fortress_appraisal_level minus 1. It empties the string first and writes nothing else. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(std::string*, int32_t value, int32_t precision) -->
+    </global-object>
+    <global-object name='profession_guild' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. The guild a profession belongs to, as the details panel of a guildhall counts its workers: the general profession of its group (METALSMITH for an ARMORER), or the profession itself when it has none. It is a fixed table of the program and differs from the attribute parent of the enum profession. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- int16_t(int16_t profession) -->
+    </global-object>
 </data-definition>
 
 <!--

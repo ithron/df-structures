@@ -3726,6 +3726,11 @@
         <global-address name='entity_creature_name_fill' value='0x8afc00'/>
         <global-address name='unit_name_fill' value='0xba9a50'/>
         <global-address name='walk_groups_refresh' value='0x1f48de0'/>
+        <global-address name='worshippers_count' value='0x1629e80'/>
+        <global-address name='location_open_area' value='0x17556b0'/>
+        <global-address name='fortress_appraisal_level' value='0xef3860'/>
+        <global-address name='appraised_value_text' value='0x14fe310'/>
+        <global-address name='profession_guild' value='0x14c57f0'/>
         <global-address name='zone_owner_set' value='0x1938f60'/>
         <global-address name='tavern_create' value='0xe222e0'/>
         <global-address name='temple_create' value='0xe22030'/>
