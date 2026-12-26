@@ -417,6 +417,18 @@
                    comment='Not data: the entry of a plain function of the game, not a std::function. The rank by which the lists of units put the nobles first: from the best precedence among the positions the unit holds in the two entities, in steps of 150, higher for a better one, 0 without a position. The lists give the civilisation and the group of the fortress. It stores where it found the figure of the unit (enemy.histfig_vector_idx) and the position of each assignment it looks at (position_vector_idx), neither of them saved. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
         <!-- int32_t(df::unit*, int32_t civ_id, int32_t group_id) -->
     </global-object>
+    <global-object name='profession_name_fill' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It fills the first string with the noun of a profession in small letters, singular or plural, with a first capital when asked: the name the race, or its caste, has for the profession, else the common one. Hand in an empty string: one noun is added to what stands there. The second string is not used. The byte tells that a baby or a child has the name of the race. Caste -1 is any caste. A profession past the last one leaves everything as it is. It writes only the first string and the byte. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- void(std::string* name, std::string* unused, int16_t profession, int16_t race, uint8_t* own_name, int16_t caste, bool plural, bool capital) -->
+    </global-object>
+    <global-object name='position_name' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. The name of a position for a holder of the sex, or for the spouse of a holder: the name for that sex, or the one for either sex where that is empty or the sex is neither (-1). It returns a string of the position itself, which the caller must not change, and writes nothing. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- const std::string*(df::entity_position*, int8_t sex, bool plural, bool of_spouse) -->
+    </global-object>
+    <global-object name='held_site_append' type-name='uint8_t'
+                   comment='Not data: the entry of a plain function of the game, not a std::function. It adds to the string the site that the holder of a position holds, as " of " and the English name of the site: the site of the first link of the entity with the flag land_for_holding and the assignment as its position_profile_id. Without such a link or site it adds nothing and returns false. It does not ask whether the position holds land (land_holder); the sheet asks that before the call. It writes only the string. Call it through a cast to the signature below, on the game thread, with a fortress loaded. Read from the program of the pinned build.'>
+        <!-- bool(df::historical_entity*, df::entity_position_assignment*, std::string*) -->
+    </global-object>
 </data-definition>
 
 <!--

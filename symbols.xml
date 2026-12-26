@@ -3731,6 +3731,9 @@
         <global-address name='pit_animals_fill' value='0xde27d0'/>
         <global-address name='pasture_animal_set' value='0xd5bf90'/>
         <global-address name='pit_animal_set' value='0xd5bd60'/>
+        <global-address name='profession_name_fill' value='0xb6bcc0'/>
+        <global-address name='position_name' value='0x85d270'/>
+        <global-address name='held_site_append' value='0x8a44c0'/>
         <global-address name='worshippers_count' value='0x1629e80'/>
         <global-address name='location_open_area' value='0x17556b0'/>
         <global-address name='fortress_appraisal_level' value='0xef3860'/>
