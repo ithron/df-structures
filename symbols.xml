@@ -3726,6 +3726,7 @@
         <global-address name='entity_creature_name_fill' value='0x8afc00'/>
         <global-address name='unit_name_fill' value='0xba9a50'/>
         <global-address name='walk_groups_refresh' value='0x1f48de0'/>
+        <global-address name='track_route_search' value='0x15b9130'/>
         <global-address name='pasture_animals_fill' value='0xde2150'/>
         <global-address name='pit_animals_fill' value='0xde27d0'/>
         <global-address name='pasture_animal_set' value='0xd5bf90'/>
