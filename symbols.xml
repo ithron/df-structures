@@ -3763,6 +3763,8 @@
         <global-address name='unit_part_name_fill' value='0xb64930'/>
         <global-address name='unit_spatter_name_fill' value='0x19cb800'/>
         <global-address name='unit_squad_order' value='0xb2e1c0'/>
+        <global-address name='zone_owner_left_out' value='0xd49f60'/>
+        <global-address name='unit_noble_rank' value='0xb15340'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
         <vtable-address name='MacroScreenLoad' value='0x16f3b0' base='libg_src_lib.so'/>
