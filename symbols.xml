@@ -3733,6 +3733,7 @@
         <global-address name='pit_animals_fill' value='0xde27d0'/>
         <global-address name='pasture_animal_set' value='0xd5bf90'/>
         <global-address name='pit_animal_set' value='0xd5bd60'/>
+        <global-address name='squad_room_switch' value='0x2060590'/>
         <global-address name='profession_name_fill' value='0xb6bcc0'/>
         <global-address name='position_name' value='0x85d270'/>
         <global-address name='held_site_append' value='0x8a44c0'/>
