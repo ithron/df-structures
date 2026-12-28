@@ -3725,6 +3725,9 @@
         <global-address name='petition_residency_accept' value='0x166aeb0'/>
         <global-address name='petition_residency_reject' value='0x166a900'/>
         <global-address name='item_contains_barrel_item' value='0xe511e0'/>
+        <global-address name='item_cookable' value='0xe4c780'/>
+        <global-address name='item_has_reaction_product' value='0xe55410'/>
+        <global-address name='kitchen_restriction_toggle' value='0x12f1d70'/>
         <global-address name='stockpile_give_to_pile' value='0x196c0e0'/>
         <global-address name='stockpile_take_from_pile' value='0x196c160'/>
         <global-address name='stockpile_give_to_workshop' value='0x196c1e0'/>
