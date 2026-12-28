@@ -2165,7 +2165,7 @@
         <int32_t name='scroll_position_conditions'/>
         <bool name='scrolling_conditions'/>
 
-        <stl-vector type-name='manager_order_condition_item' name='suggested_item_condition'/>
+        <stl-vector pointer-type='manager_order_condition_item' name='suggested_item_condition'/>
         <int32_t name='scroll_position_suggested'/>
         <bool name='scrolling_suggested'/>
 

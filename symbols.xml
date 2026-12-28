@@ -3716,6 +3716,10 @@
         <global-address name='stockpile_custom_select' value='0xdb2e20'/>
         <global-address name='stockpile_list_share' value='0x1916d90'/>
         <global-address name='stockpile_takes_item' value='0x19306b0'/>
+        <global-address name='work_order_tasks_fill' value='0x12a5050'/>
+        <global-address name='work_order_task_shop' value='0xd4f800'/>
+        <global-address name='work_order_choices_fill' value='0x12ddea0'/>
+        <global-address name='work_order_suggestions_fill' value='0x12b0710'/>
         <global-address name='stockpile_give_to_pile' value='0x196c0e0'/>
         <global-address name='stockpile_take_from_pile' value='0x196c160'/>
         <global-address name='stockpile_give_to_workshop' value='0x196c1e0'/>
