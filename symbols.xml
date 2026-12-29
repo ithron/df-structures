@@ -3745,6 +3745,7 @@
         <global-address name='unit_figure_link_remove' value='0xb24800'/>
         <global-address name='entity_creature_name_fill' value='0x8afc00'/>
         <global-address name='unit_name_fill' value='0xba9a50'/>
+        <global-address name='personality_focus_update' value='0x1e45f00'/>
         <global-address name='walk_groups_refresh' value='0x1f48de0'/>
         <global-address name='track_route_search' value='0x15b9130'/>
         <global-address name='pasture_animals_fill' value='0xde2150'/>
