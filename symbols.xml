@@ -3720,6 +3720,8 @@
         <global-address name='work_order_task_shop' value='0xd4f800'/>
         <global-address name='work_order_choices_fill' value='0x12ddea0'/>
         <global-address name='work_order_suggestions_fill' value='0x12b0710'/>
+        <global-address name='work_order_conditions_mark' value='0x12b5a80'/>
+        <global-address name='item_filter_text' value='0x1be7230'/>
         <global-address name='petition_citizenship_accept' value='0x1667cf0'/>
         <global-address name='petition_citizenship_reject' value='0x16683e0'/>
         <global-address name='petition_residency_accept' value='0x166aeb0'/>
