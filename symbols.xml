@@ -3780,6 +3780,9 @@
         <global-address name='name_words_fill' value='0x1cf1cb0'/>
         <global-address name='culture_name_fill' value='0x8afc00'/>
         <global-address name='item_name_fill' value='0xe70480'/>
+        <global-address name='item_sheet_text' value='0xe7f140'/>
+        <global-address name='item_value' value='0xe46780'/>
+        <global-address name='item_weigh' value='0xe454b0'/>
         <global-address name='unit_inventory_line_fill' value='0xb8acb0'/>
         <global-address name='unit_part_name_fill' value='0xb64930'/>
         <global-address name='unit_spatter_name_fill' value='0x19cb800'/>
