@@ -3752,6 +3752,10 @@
         <global-address name='pit_animals_fill' value='0xde27d0'/>
         <global-address name='pasture_animal_set' value='0xd5bf90'/>
         <global-address name='pit_animal_set' value='0xd5bd60'/>
+        <global-address name='cage_animal_set' value='0xd5bbc0'/>
+        <global-address name='cage_unit_allowed' value='0x1920550'/>
+        <global-address name='cage_small_animal_allowed' value='0x1920730'/>
+        <global-address name='unit_chainable' value='0xb18330'/>
         <global-address name='squad_room_switch' value='0x2060590'/>
         <global-address name='profession_name_fill' value='0xb6bcc0'/>
         <global-address name='position_name' value='0x85d270'/>
