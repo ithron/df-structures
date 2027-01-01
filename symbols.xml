@@ -3725,6 +3725,7 @@
         <global-address name='meeting_continue' value='0x1685730'/>
         <global-address name='meeting_land_offer_fill' value='0x16858a0'/>
         <global-address name='meeting_land_candidates_fill' value='0x16677e0'/>
+        <global-address name='meeting_agreement_reckon' value='0x86fb10'/>
         <global-address name='trade_kind_name' value='0x14f3400'/>
         <global-address name='trade_good_name' value='0x8b51e0'/>
         <global-address name='petition_citizenship_accept' value='0x1667cf0'/>
