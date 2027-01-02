@@ -3804,6 +3804,7 @@
         <global-address name='zone_owner_left_out' value='0xd49f60'/>
         <global-address name='unit_noble_rank' value='0xb15340'/>
         <global-address name='crop_too_late' value='0x19218b0'/>
+        <global-address name='look_entry_text_fill' value='0x1677dc0'/>
         <global-address name='tile_text_fill' value='0x1e9dea0'/>
         <global-address name='musicsound' value='0x250cd20'/>
 
